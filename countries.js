@@ -270,7 +270,9 @@ const referenceByCode = new Map(countryReferenceRows.map(row => [row[0], row]));
 const alpha2ByAlpha3 = new Map(countryReferenceRows.map(([code, alpha3]) => [alpha3, code]));
 const languageNames = new Intl.DisplayNames([t("zh-Hant-TW", "en")], {type: "language", fallback: "none"});
 const listNames = new Intl.ListFormat(t("zh-Hant-TW", "en"), {style: "long", type: "conjunction"});
-const regionDisplay = t(zhNames, enNames);
+function chineseRegionName(code) {
+  return code === "CN" ? "中國" : zhNames.of(code);
+}
 const subregionsZh = {
   "Northern Africa": "北非", "Eastern Africa": "東非", "Middle Africa": "中部非洲", "Southern Africa": "南部非洲", "Western Africa": "西非",
   "Central America": "中美洲", "North America": "北美洲", "South America": "南美洲", Caribbean: "加勒比海",
@@ -287,7 +289,7 @@ function referenceClues(code, region) {
   const localNames = listNames.format(placeNames);
   const domainNames = listNames.format(domains);
   const neighbors = borders.map(alpha3 => alpha2ByAlpha3.get(alpha3)).filter(Boolean).map(alpha2 => {
-    return alpha2 === "TW" ? t("臺灣", "Taiwan") : regionDisplay.of(alpha2);
+    return alpha2 === "TW" ? t("臺灣", "Taiwan") : t(chineseRegionName(alpha2), enNames.of(alpha2));
   });
   const area = t(subregionsZh[subregion] ?? regionNames[region], subregion || regionNames[region]);
   const localExamples = examples?.map(([zh, en]) => t(zh, en)) ?? [];
@@ -317,7 +319,7 @@ const countries = Object.entries(atlasCodes).flatMap(([region, codes]) => codes.
   const note = geographicNotes[code];
   const featured = featuredByFlag.get(flag);
   const entry = featured ?? {
-    name: code === "ZZ" ? "錫亞琴冰川" : note?.[0] ?? zhNames.of(code),
+    name: code === "ZZ" ? "錫亞琴冰川" : note?.[0] ?? chineseRegionName(code),
     english: code === "ZZ" ? "Siachen Glacier" : enNames.of(code), flag, region,
     slug: code.toLowerCase(), clues: clueAxes.map((_, index) => index === 0 && note ? [note[1]] : []),
     source: note?.[2] ?? null,
