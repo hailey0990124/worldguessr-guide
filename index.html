@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3e8">
+  <meta name="description" content="WorldGuessr 繁體中文攻略。從地景、文字、道路到車牌，學會用街景線索推理位置。">
+  <title>WorldGuessr 攻略｜街景觀測手冊</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
+  <script defer src="safe-dom.js?v=11"></script>
+  <script defer src="locale.js?v=11"></script>
+  <script defer src="country-clues.en.js"></script>
+  <script defer src="assets/country-reference.js"></script>
+  <script defer src="country-supplements.js"></script>
+  <script defer src="countries.js"></script>
+  <script defer src="reasoning-questions.js"></script>
+  <script defer src="lessons.js?v=11"></script>
+  <script defer src="assets/admin-divisions.js?v=11"></script>
+  <script defer src="regional-profiles.js"></script>
+  <script defer src="regional-guide.js?v=11"></script>
+  <script defer src="guide.js?v=11"></script>
+  <script defer src="assets/globe-boundaries.js"></script>
+  <script defer src="globe.js?v=2"></script>
+  <script defer src="navigation.js?v=8"></script>
+  <script defer src="featured-guides.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳至主要內容</a>
+  <header class="top">
+    <div class="shell nav">
+      <a href="#home" class="brand" aria-label="WorldGuessr 攻略首頁"><span class="compass" aria-hidden="true">✥</span><span>WORLD<span class="accent">GUESSR</span><small>街景觀測手冊</small></span></a>
+      <nav aria-label="主要導覽">
+        <a href="#start">遊戲介紹</a>
+        <a href="#atlas">國家攻略</a>
+        <a href="#clues">辨識技巧</a>
+        <a href="#compare">雙國比較</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="language-switch" id="language-switch" href="?lang=en" lang="en" hreflang="en">English</a>
+        <a class="official" href="https://www.worldguessr.com/" target="_blank" rel="noopener noreferrer">前往遊戲 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <nav class="shell section-nav" id="learn-nav" aria-label="辨識手冊導覽" hidden>
+      <a href="#clues">街景線索</a>
+      <a href="#advanced">分層攻略</a>
+    </nav>
+    <nav class="shell section-nav" id="tools-nav" aria-label="練習工具導覽" hidden>
+      <a href="#compare">雙國比較</a>
+      <a href="#practice">推理測驗</a>
+    </nav>
+    <header class="hero" id="home" aria-labelledby="headline">
+      <div class="shell hero-inner">
+        <div class="hero-title">
+          <h1 id="headline">WorldGuessr<br><em>街景攻略</em></h1>
+        </div>
+        <figure class="hero-view">
+          <div class="globe-stage">
+            <canvas id="ascii-globe" tabindex="0" aria-label="互動 ASCII 地球儀。移入查看國名，點一下或按 Enter，即可高亮並開啟攻略。可拖曳或用方向鍵轉動。"></canvas>
+            <span class="globe-hover" id="globe-hover" aria-hidden="true" hidden></span>
+          </div>
+          <span id="globe-place" class="visually-hidden" role="status"></span>
+        </figure>
+        <div class="hero-copy">
+          <div class="hero-intro">
+            <h2>遊戲怎麼玩？</h2>
+            <ol class="hero-steps">
+              <li>看街景</li>
+              <li>猜位置</li>
+              <li>下針看分數</li>
+            </ol>
+            <a class="hero-intro-link" href="#start">看完整玩法 <span aria-hidden="true">→</span></a>
+          </div>
+          <form class="home-search" id="home-search" role="search">
+            <label class="visually-hidden" for="home-query">搜尋國家或線索</label>
+            <input id="home-query" type="search" maxlength="160" placeholder="試試「法國」或「黃牌」">
+            <button class="button primary" type="submit">找攻略 <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+      <section class="shell home-guides" aria-labelledby="home-guides-heading">
+        <div class="quick-heading">
+          <h2 id="home-guides-heading">精選地區攻略</h2>
+          <div class="quick-actions">
+            <a class="route-back" href="#atlas">瀏覽所有攻略 <span aria-hidden="true">↗</span></a>
+            <button class="button secondary" id="feature-next" type="button" aria-controls="featured-guides" hidden>
+              <span aria-hidden="true">↻</span><span>換一批</span>
+            </button>
+          </div>
+        </div>
+        <div class="quick-grid" id="featured-guides"></div>
+        <p class="visually-hidden" id="featured-status" role="status"></p>
+      </section>
+    </header>
+
+    <section class="shell section beginner" id="start" aria-labelledby="start-heading">
+      <div class="section-heading"><div><h2 id="start-heading">遊戲介紹</h2></div></div>
+      <p class="game-description">WorldGuessr 會把你放進一個街景。你可以環顧四周，根據文字、道路及地形猜出所在位置。Classic 模式會依你下針的位置與答案之間的距離計分。</p>
+      <h3 class="game-steps-heading">第一輪怎麼玩？</h3>
+      <div class="steps">
+        <article><span class="step-number">01</span><h3>環顧街景</h3><p>轉一圈看道路、建築和地形。有移動空間時，往路口找指標，或放大招牌看文字。</p></article>
+        <article><span class="step-number">02</span><h3>交叉比對</h3><p>用文字、行車方向縮小範圍，再找第二個線索。新手可先玩 Country Guesser，練習辨認國家。</p></article>
+        <article><span class="step-number">03</span><h3>下針與回顧</h3><p>在 Classic 模式把圖釘放在你推測的位置。結果會顯示真實位置、距離與分數。回頭找一個下次能認出的線索。</p></article>
+      </div>
+    </section>
+
+    <section class="shell section atlas" id="atlas" aria-labelledby="atlas-heading">
+      <div class="section-heading">
+        <div><h2 id="atlas-heading">國家攻略</h2></div>
+        <a class="route-back" href="#atlas" hidden>← 返回攻略列表</a>
+      </div>
+      <div class="atlas-tools">
+        <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="country-search" type="search" maxlength="160" aria-label="搜尋國家或街景線索" placeholder="搜尋國家或線索，例如黃牌"></label>
+        <div class="filters" role="group" aria-label="依地區篩選">
+          <button type="button" data-region="all" aria-pressed="true">全部</button>
+          <button type="button" data-region="asia" aria-pressed="false">亞洲</button>
+          <button type="button" data-region="southeast" aria-pressed="false">東南亞</button>
+          <button type="button" data-region="europe" aria-pressed="false">歐洲</button>
+          <button type="button" data-region="africa" aria-pressed="false">非洲</button>
+          <button type="button" data-region="america" aria-pressed="false">美洲</button>
+          <button type="button" data-region="oceania" aria-pressed="false">大洋洲</button>
+          <button type="button" data-region="antarctica" aria-pressed="false">南極地區</button>
+        </div>
+      </div>
+      <div class="atlas-status">
+        <div class="atlas-views" role="group" aria-label="攻略瀏覽模式">
+          <button type="button" data-atlas-view="all" aria-pressed="true" aria-controls="country-list">所有攻略</button>
+          <button type="button" data-atlas-view="recent" aria-pressed="false" aria-controls="country-list">最近瀏覽</button>
+        </div>
+        <p class="atlas-count" id="atlas-count" role="status"></p>
+      </div>
+      <div class="country-list" id="country-list"></div>
+      <div class="atlas-footer">
+        <button class="button secondary more-countries" type="button" id="more-countries" aria-controls="country-list" hidden>顯示更多</button>
+      </div>
+      <noscript><p>請啟用 JavaScript 以搜尋攻略。</p></noscript>
+    </section>
+
+    <section class="shell section clues" id="clues" aria-labelledby="clue-heading">
+      <div class="section-heading">
+        <div><h2 id="clue-heading">地理辨識技巧</h2></div>
+        <p class="section-note">選一張線索卡，展開辨識方法。</p>
+      </div>
+      <div class="accordion" role="group" aria-label="街景線索手風琴">
+        <article class="clue active">
+          <h3><button id="clue-1" type="button" aria-expanded="true" aria-controls="detail-1"><span class="category">地景與植被</span><span class="toggle" aria-hidden="true"></span></button></h3>
+          <div class="clue-text" id="detail-1" role="region" aria-labelledby="clue-1">
+            <pre class="clue-ascii" aria-hidden="true">     /\       /\
+  /\/  \_   /  \__
+_/       \_/      \_</pre>
+            <p>先看地形與植被，縮小到可能的氣候帶。無樹的苔原或乾燥的紅土能幫你列出候選地區，再用道路或文字交叉比對。</p>
+          </div>
+        </article>
+        <article class="clue">
+          <h3><button id="clue-2" type="button" aria-expanded="false" aria-controls="detail-2"><span class="category">文字與招牌</span><span class="toggle" aria-hidden="true"></span></button></h3>
+          <div class="clue-text" id="detail-2" role="region" aria-labelledby="clue-2" hidden>
+            <pre class="clue-ascii" aria-hidden="true">┌──────────┐
+│ あ 가 ñ  │
+└────┬─────┘
+     │</pre>
+            <p>從文字系統下手。看到假名就優先考慮日本，看到韓文可優先考慮南韓。網址的 .jp 或 .kr 也值得留意，再找地名驗證。</p>
+          </div>
+        </article>
+        <article class="clue">
+          <h3><button id="clue-3" type="button" aria-expanded="false" aria-controls="detail-3"><span class="category">道路與行車</span><span class="toggle" aria-hidden="true"></span></button></h3>
+          <div class="clue-text" id="detail-3" role="region" aria-labelledby="clue-3" hidden>
+            <pre class="clue-ascii" aria-hidden="true">│   ┆   │
+│   ┆   │
+│   ╎   │
+│   ┆   │</pre>
+            <p>用行駛中的車輛或車道箭頭判斷靠左或靠右，再看路線顏色、路肩與反光柱。反光柱可以比對柱身、頂部和反光片形狀。</p>
+          </div>
+        </article>
+        <article class="clue">
+          <h3><button id="clue-4" type="button" aria-expanded="false" aria-controls="detail-4"><span class="category">車牌與細節</span><span class="toggle" aria-hidden="true"></span></button></h3>
+          <div class="clue-text" id="detail-4" role="region" aria-labelledby="clue-4" hidden>
+            <pre class="clue-ascii" aria-hidden="true">     ╭─────╮
+  ╭──┴─────┴──╮
+  │ ─  AB  ─ │
+  ╰─●─────●──╯</pre>
+            <p>即使號碼模糊，仍可觀察比例、底色和兩側色帶。英國常見白色前牌、黃色後牌。搭配靠左行駛及英文地名，判斷會更穩。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section" id="advanced" aria-labelledby="advanced-heading">
+      <div class="section-heading">
+        <div><h2 id="advanced-heading">分層攻略</h2></div>
+        <p class="section-note">從認出線索、排除相似國家，到把圖釘落在正確路段。</p>
+      </div>
+      <a class="route-back" href="#advanced" hidden>← 返回分層攻略</a>
+      <div class="lesson-tracks" role="group" aria-label="攻略層級">
+        <button type="button" data-guide-level="basics" aria-pressed="true" aria-controls="guide-lessons">入門</button>
+        <button type="button" data-guide-level="compare" aria-pressed="false" aria-controls="guide-lessons">進階</button>
+        <button type="button" data-guide-level="locate" aria-pressed="false" aria-controls="guide-lessons">區域定位</button>
+      </div>
+      <div id="guide-lessons"></div>
+      <a class="button secondary region-link" href="#us-regions">美東／美西怎麼分？ <span aria-hidden="true">↗</span></a>
+      <section class="us-guide" id="us-regions" aria-labelledby="us-heading">
+        <div class="us-heading"><div><p class="eyebrow">UNITED STATES</p><h3 id="us-heading">美東／美西怎麼分？</h3></div>
+        <a href="https://www.census.gov/programs-surveys/economic-census/geographies/levels/2022-levels.html">美國人口普查局地理分區 ↗</a></div>
+        <div class="axis-buttons" id="us-tabs" role="group" aria-label="美東美西比較項目"></div>
+        <div id="us-reading" class="us-reading" aria-live="polite"></div>
+        <div class="us-challenge">
+          <p id="us-question"></p>
+          <div class="axis-buttons" id="us-options" role="group" aria-labelledby="us-question">
+            <button type="button" data-guess="east">猜美東</button>
+            <button type="button" data-guess="west">猜美西</button>
+            <button type="button" id="us-next" hidden>下一題 →</button>
+          </div>
+          <p class="feedback" id="us-feedback" role="status"></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="shell section" id="features" aria-label="練習工具">
+      <section class="feature-section compare" id="compare" aria-labelledby="compare-heading">
+        <div class="section-heading">
+          <div><h2 id="compare-heading">雙國街景比較</h2></div>
+          <p class="section-note">從已收錄線索的國家或地區選兩個，並排看六類線索。</p>
+        </div>
+        <div class="compare-panel">
+          <div class="compare-controls">
+            <label><span class="legend a" aria-hidden="true">A</span> 選擇國家 A <select id="compare-a"></select></label>
+            <button class="button secondary swap" id="compare-swap" type="button" aria-label="交換國家 A 和 B">⇄ <span>交換</span></button>
+            <label><span class="legend b" aria-hidden="true">B</span> 選擇國家 B <select id="compare-b"></select></label>
+          </div>
+          <div class="compare-presets" role="group" aria-label="快速切換比較組合">
+            <button type="button" data-compare-pair="japan,south-korea" aria-pressed="true">日本／南韓</button>
+            <button type="button" data-compare-pair="australia,new-zealand" aria-pressed="false">澳洲／紐西蘭</button>
+            <button type="button" data-compare-pair="united-kingdom,ireland" aria-pressed="false">英國／愛爾蘭</button>
+          </div>
+          <div class="compare-body">
+            <figure class="radar">
+              <svg id="radar-chart" viewBox="0 0 380 330" role="img" aria-label="兩國六類線索的數量雷達圖"></svg>
+              <figcaption>每軸 0–3 為本站收錄的例子數。0 表示尚未收錄，數值僅反映本站資料量。</figcaption>
+            </figure>
+            <div class="compare-reading">
+              <div class="axis-buttons" id="axis-buttons" role="group" aria-label="選擇比較線索類別"></div>
+              <div id="axis-result" aria-live="polite"></div>
+              <details class="all-clues"><summary>查看六類比較表</summary><div id="compare-table"></div></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-section" id="practice" aria-labelledby="practice-heading">
+        <div class="section-heading"><h2 id="practice-heading">街景推理練習</h2></div>
+        <div class="quiz">
+          <div class="quiz-meta">
+            <p class="section-note" id="quiz-index" aria-live="polite">第 1 題，共 3 題</p>
+            <progress id="quiz-progress" value="0" max="3" aria-label="作答進度"></progress>
+            <button class="review-button" type="button" id="review-mistakes" hidden>複習錯題</button>
+          </div>
+          <div>
+            <p class="question" id="question" tabindex="-1"></p>
+            <div class="options" id="options" role="group" aria-labelledby="question"></div>
+            <button type="button" class="hint-button" id="hint" aria-expanded="false" aria-controls="hint-text">給我提示</button>
+            <p id="hint-text" class="hint-text" hidden></p>
+            <p id="feedback" class="feedback" role="status"></p>
+            <button type="button" class="button primary" id="next" hidden>下一題 →</button>
+            <noscript><p>請啟用 JavaScript 以使用練習題。</p></noscript>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer id="sources">
+    <div class="shell footer-inner">
+      <div><strong class="brand">WORLD<span class="accent">GUESSR</span></strong><p>自主學習攻略</p></div>
+      <div><strong>參考資料</strong><div class="source-links">
+        <a href="https://unstats.un.org/unsd/methodology/m49/overview/">聯合國 M49 地區索引 ↗</a>
+        <a href="https://www.thb.gov.tw/News.aspx?PageSize=200&amp;n=455&amp;page=1&amp;sms=13741">交通部公路局省道路線 ↗</a>
+        <a href="https://www.census.gov/programs-surveys/economic-census/geographies/levels/2022-levels.html">美國人口普查局地理分區 ↗</a>
+        <a href="https://www.gov.uk/guidance/the-highway-code/traffic-signs">英國交通部路牌指南 ↗</a>
+      </div></div>
+    </div>
+  </footer>
+</body>
+</html>
